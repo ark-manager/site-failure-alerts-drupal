@@ -53,3 +53,8 @@ team one prioritised list: what needs a person now, what can wait, and what can 
 ## Requirements
 
 Drupal 10.3 or 11.
+
+## Read more
+
+- [Drupal cron not running: what quietly stops, and how to know the same day](https://www.ark-manager.com/drupal-cron-not-running/)
+- [Free site failure alerts for every platform](https://www.ark-manager.com/free-site-failure-alerts/)
