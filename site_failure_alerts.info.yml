@@ -1,0 +1,6 @@
+name: 'Site Failure Alerts'
+type: module
+description: 'E-mails you when the site fails quietly: cron stopped, no new orders, silent forms, failing e-mails, a blank front page, a new administrator.'
+package: Administration
+core_version_requirement: ^10.3 || ^11
+configure: site_failure_alerts.settings

@@ -1,0 +1,16 @@
+recipients: ''
+home_url: ''
+checks:
+  enabled:
+    cron: true
+    orders: true
+    stuck: true
+    forms: true
+    mail: true
+    home: true
+    admin: true
+  cron_hours: 6
+  orders_hours: 24
+  stuck_days: 3
+  forms_hours: 72
+  mail_failed_min: 1

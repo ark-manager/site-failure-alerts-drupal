@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * @file
+ * Install, uninstall and status report for Site Failure Alerts.
+ */
+
+declare(strict_types=1);
+
+use Drupal\site_failure_alerts\Watch;
+
+/**
+ * Implements hook_requirements().
+ *
+ * Open problems also show on the Status report: if e-mail is what broke, an
+ * e-mail cannot tell you.
+ */
+function site_failure_alerts_requirements(string $phase): array {
+  if ($phase !== 'runtime') {
+    return [];
+  }
+  $st = (array) \Drupal::state()->get('site_failure_alerts.state', []);
+  $open = (array) ($st['texts'] ?? []);
+  $req = [
+    'site_failure_alerts' => [
+      'title' => t('Site Failure Alerts'),
+      'value' => $open ? t('@n open problem(s)', ['@n' => count($open)]) : (isset($st['last_run']) ? t('No silent failures found') : t('Not checked yet')),
+      // 1 = warning, 0 = OK (the REQUIREMENT_* constants are only loaded on some pages).
+      'severity' => $open ? 1 : 0,
+    ],
+  ];
+  if ($open) {
+    $lines = [];
+    foreach ($open as $k => $text) {
+      $lines[] = (Watch::LABELS[$k] ?? $k) . ' — ' . $text;
+    }
+    $req['site_failure_alerts']['description'] = [
+      '#theme' => 'item_list',
+      '#items' => $lines,
+    ];
+  }
+  return $req;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function site_failure_alerts_uninstall(): void {
+  \Drupal::state()->deleteMultiple([
+    'site_failure_alerts.state',
+    'site_failure_alerts.mail_failures',
+    'site_failure_alerts.web_look',
+  ]);
+}

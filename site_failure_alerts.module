@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Site Failure Alerts: e-mails the owner when the site fails quietly.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_cron().
+ *
+ * Runs the checks at most once every 15 minutes, however often cron runs.
+ */
+function site_failure_alerts_cron(): void {
+  $last = (int) (\Drupal::state()->get('site_failure_alerts.state', [])['last_run'] ?? 0);
+  if ($last > time() - 900) {
+    return;
+  }
+  \Drupal::service('site_failure_alerts.watch')->run('cron');
+}
+
+/**
+ * Implements hook_mail().
+ */
+function site_failure_alerts_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'alert') {
+    return;
+  }
+  $message['subject'] = $params['subject'];
+  $message['body'][] = $params['body'];
+}
+
+/**
+ * Implements hook_help().
+ */
+function site_failure_alerts_help(string $route_name, RouteMatchInterface $route_match): ?string {
+  if ($route_name !== 'help.page.site_failure_alerts') {
+    return NULL;
+  }
+  return '<p>' . t('Site Failure Alerts checks the site every 15 minutes (with cron) and e-mails you when cron stops, the shop takes no new orders, forms go silent, e-mails fail, the front page is blank, or a new administrator account appears. It counts rows and reads dates only, and calls no outside service.') . '</p>';
+}

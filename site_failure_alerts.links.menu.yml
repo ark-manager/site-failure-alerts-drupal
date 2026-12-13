@@ -1,0 +1,5 @@
+site_failure_alerts.settings:
+  title: 'Site Failure Alerts'
+  description: 'Alerts when the site fails quietly.'
+  parent: system.admin_config_system
+  route_name: site_failure_alerts.settings

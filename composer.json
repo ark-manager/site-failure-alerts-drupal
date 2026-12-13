@@ -1,0 +1,10 @@
+{
+    "name": "drupal/site_failure_alerts",
+    "description": "E-mails you when the site fails quietly: cron stopped, no new orders, silent forms, failing e-mails, a blank front page, a new administrator.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.ark-manager.com/",
+    "require": {
+        "drupal/core": "^10.3 || ^11"
+    }
+}

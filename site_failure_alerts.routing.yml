@@ -1,0 +1,7 @@
+site_failure_alerts.settings:
+  path: '/admin/config/system/site-failure-alerts'
+  defaults:
+    _form: '\Drupal\site_failure_alerts\Form\SettingsForm'
+    _title: 'Site Failure Alerts'
+  requirements:
+    _permission: 'administer site configuration'

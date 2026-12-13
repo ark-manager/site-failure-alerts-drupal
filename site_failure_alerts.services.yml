@@ -1,0 +1,20 @@
+services:
+  logger.channel.site_failure_alerts:
+    parent: logger.channel_base
+    arguments: ['site_failure_alerts']
+  site_failure_alerts.readings:
+    class: Drupal\site_failure_alerts\Readings
+    arguments: ['@database', '@state', '@entity_type.manager', '@http_client']
+  site_failure_alerts.watch:
+    class: Drupal\site_failure_alerts\Watch
+    arguments: ['@site_failure_alerts.readings', '@state', '@config.factory', '@lock', '@plugin.manager.mail', '@language_manager', '@logger.channel.site_failure_alerts']
+  site_failure_alerts.mail_failure_logger:
+    class: Drupal\site_failure_alerts\Logger\MailFailureLogger
+    arguments: ['@state']
+    tags:
+      - { name: logger }
+  site_failure_alerts.cron_fallback:
+    class: Drupal\site_failure_alerts\EventSubscriber\CronFallbackSubscriber
+    arguments: ['@state', '@site_failure_alerts.watch']
+    tags:
+      - { name: event_subscriber }

@@ -1,0 +1,54 @@
+site_failure_alerts.settings:
+  type: config_object
+  label: 'Site Failure Alerts settings'
+  mapping:
+    recipients:
+      type: string
+      label: 'Alert recipients'
+    home_url:
+      type: string
+      label: 'Page to open for the front page check'
+    checks:
+      type: mapping
+      label: 'Checks'
+      mapping:
+        enabled:
+          type: mapping
+          label: 'Enabled checks'
+          mapping:
+            cron:
+              type: boolean
+              label: 'Cron'
+            orders:
+              type: boolean
+              label: 'Orders'
+            stuck:
+              type: boolean
+              label: 'Waiting orders'
+            forms:
+              type: boolean
+              label: 'Forms'
+            mail:
+              type: boolean
+              label: 'E-mail'
+            home:
+              type: boolean
+              label: 'Front page'
+            admin:
+              type: boolean
+              label: 'Administrators'
+        cron_hours:
+          type: integer
+          label: 'Hours without cron'
+        orders_hours:
+          type: integer
+          label: 'Hours without a new order'
+        stuck_days:
+          type: integer
+          label: 'Days an order may wait'
+        forms_hours:
+          type: integer
+          label: 'Hours without a form submission'
+        mail_failed_min:
+          type: integer
+          label: 'Failed e-mails in 24 hours'
