@@ -56,5 +56,6 @@ Drupal 10.3 or 11.
 
 ## Read more
 
+- [Why we built it: thirty years of deciding what to fix first](https://www.ark-manager.com/why-we-built-it/)
 - [Drupal cron not running: what quietly stops, and how to know the same day](https://www.ark-manager.com/drupal-cron-not-running/)
 - [Free site failure alerts for every platform](https://www.ark-manager.com/free-site-failure-alerts/)
